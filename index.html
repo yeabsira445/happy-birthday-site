@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="container">
+        <h1>Happy Birthday seli💗</h1>
+        <div class="greeting"></div>
+        <button class="cta-button">Click to Enter your World 💕</button>
+    </div>
+
+    <script src="script.js">
+        
+    </script>
+    <audio id="bg-music" src="4_5855095126681980037.m4a" autoplay loop></audio>
+    <script>
+        window.addEventListener('load', function() {
+            var audio = document.getElementById('bg-music');
+            if (audio) {
+                var storedTime = sessionStorage.getItem('audioTime');
+                if (storedTime) {
+                    audio.currentTime = parseFloat(storedTime);
+                }
+                audio.play().then(function() {
+                    sessionStorage.setItem('audioPlaying', 'true');
+                }).catch(function() {
+                    console.log("Autoplay blocked. Waiting for interaction.");
+                });
+            }
+        });
+        document.addEventListener('click', function() {
+            var audio = document.getElementById('bg-music');
+            if (audio && audio.paused) {
+                audio.play();
+                sessionStorage.setItem('audioPlaying', 'true');
+            }
+        });
+        window.addEventListener('beforeunload', function() {
+            var audio = document.getElementById('bg-music');
+            if (audio) {
+                sessionStorage.setItem('audioTime', audio.currentTime);
+            }
+        });
+    </script>
+</body>
+</html>
