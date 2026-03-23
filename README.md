@@ -1,7 +1,5 @@
 # 🎂 Happy Birthday Mini Website 🎉  
 
-# 🎂 Happy Birthday Mini Website
-
 An interactive mini site built with HTML, CSS, and JavaScript to celebrate someone special.
 
 ## Features
